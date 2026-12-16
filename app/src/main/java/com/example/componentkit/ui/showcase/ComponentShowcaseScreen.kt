@@ -37,10 +37,10 @@ fun ComponentShowcaseScreen(
     onDynamicChange: (Boolean) -> Unit,
     modifier: Modifier = Modifier
 ) {
-    var name by rememberSaveable { mutableStateOf("") }
+    var name by rememberSaveable { mutableStateOf("Ralph Kenneth") }
     var expanded by rememberSaveable { mutableStateOf(false) }
-    var status by rememberSaveable { mutableStateOf(Status.Pending) }
-    var query by rememberSaveable { mutableStateOf("") }
+    var status by rememberSaveable { mutableStateOf(Status.Active) }
+    var query by rememberSaveable { mutableStateOf("compose") }
     val dynamicSupported = Build.VERSION.SDK_INT >= Build.VERSION_CODES.S
 
     Scaffold(modifier = modifier) { padding ->
