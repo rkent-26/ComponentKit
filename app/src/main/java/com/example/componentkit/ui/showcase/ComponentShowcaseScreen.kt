@@ -7,6 +7,10 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Person
+import androidx.compose.material.icons.filled.PlayArrow
+import androidx.compose.material.icons.filled.Refresh
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Switch
@@ -58,10 +62,17 @@ fun ComponentShowcaseScreen(
                 )
             }
 
+            Text(
+                "Inputs",
+                style = MaterialTheme.typography.titleMedium,
+                color = MaterialTheme.colorScheme.primary
+            )
+
             KitTextField(
                 value = name,
                 onValueChange = { name = it },
                 label = "Your name",
+                leadingIcon = Icons.Filled.Person,
                 errorMessage = if (name.length > 20) "Maximum 20 characters" else null
             )
 
@@ -70,16 +81,33 @@ fun ComponentShowcaseScreen(
                 onValueChange = { query = it }
             )
 
+            Text(
+                "Status",
+                style = MaterialTheme.typography.titleMedium,
+                color = MaterialTheme.colorScheme.primary
+            )
+
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                KitButton("Next status", onClick = {
-                    status = Status.entries[(status.ordinal + 1) % Status.entries.size]
-                })
+                KitButton(
+                    "Next status",
+                    leadingIcon = Icons.Filled.PlayArrow,
+                    onClick = {
+                        status = Status.entries[(status.ordinal + 1) % Status.entries.size]
+                    }
+                )
                 KitButton(
                     "Reset",
+                    leadingIcon = Icons.Filled.Refresh,
                     onClick = { status = Status.Pending },
                     style = KitButtonStyle.Outlined
                 )
             }
+
+            Text(
+                "Card",
+                style = MaterialTheme.typography.titleMedium,
+                color = MaterialTheme.colorScheme.primary
+            )
 
             KitCard(
                 title = "Lab 2-D",
